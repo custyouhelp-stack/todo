@@ -1,6 +1,12 @@
 <template>
   <div class="task-list">
-    <UpdateForm v-if="show" @to-close="toClose" @update="update" :task="task"></UpdateForm>
+    <Dialog v-if="show" @close="close">
+      <Form 
+      :task="task"
+      @submit="submit"
+      submit-button-text="Изменить"
+      ></Form>
+    </Dialog>
     <h1>{{ tasks && tasks.length ? 'Твои Задачи' : 'Задачи не найдены'}}</h1>
     <TransitionGroup name="list" tag="div" class="task-container">
       <Task 
@@ -20,7 +26,8 @@
 <script setup>
 import { nextTick, ref } from 'vue'
 import Task from './Task.vue'
-import UpdateForm from './UpdateForm.vue'
+import Dialog from './UI/Dialog.vue'
+import Form from './UI/Form.vue'
 
 const props = defineProps({
   tasks: {
@@ -34,7 +41,7 @@ const show = ref(false)
 
 const task = ref({})
 
-const emit = defineEmits(['deleteTask', 'toggleTaskCompletion, openUpdate, update'])
+const emit = defineEmits(['deleteTask', 'toggleTaskCompletion, openUpdate, submit'])
 
 const deleteTask = (taskId) => {
   emit('deleteTask', taskId)
@@ -49,7 +56,8 @@ const openUpdate = (taskD) => {
   show.value = true
 }
 
-const update = (taskD) => {
+const submit = (taskD) => {
+  show.value = false
    emit('update', taskD)
 }
 
@@ -65,7 +73,7 @@ const markAsNew = (taskId) => {
   }
 }
 
-const toClose = () => {
+const close = () => {
   show.value = false
 }
 
@@ -76,6 +84,7 @@ defineExpose({
 
 <style scoped>
 .task-list {
+  padding-top: 50px;
   width: 100%;
 }
 
@@ -88,7 +97,7 @@ defineExpose({
 }
 
 h1 {
-  color: #f0002c;
+  color: white;
   padding: 10px;
 }
 

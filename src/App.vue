@@ -163,6 +163,9 @@ onMounted(() => {
     display: flex;
     flex-direction: column;
     padding: 30px;
-    background-color: white;
+    background-image: url("./assets/vk1776.webp");
+    background-size: cover;
+    background-repeat: no-repeat;
+    min-height: 900px;
   }
 </style>

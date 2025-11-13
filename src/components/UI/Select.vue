@@ -1,5 +1,5 @@
 <template>
-  <select :value="modelValue" @change="changeSort">
+  <select :value="modelValue" @change="selectValue">
     <option v-for="option in options" :key="option.value" :value="option.value">
       {{ option.name }}
     </option>
@@ -20,12 +20,15 @@ const props = defineProps({
   },
 })
 
-const changeSort = (event) => {
+const selectValue = (event) => {
   emit('update:modelValue', event.target.value) 
 }
 </script>
 
 <style scoped>
+* {
+  color: black;
+}
 select {
   height: 30px;
   border-radius: 15px;

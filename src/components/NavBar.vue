@@ -1,27 +1,33 @@
 <template>
   <div class="nav-bar">
-    <CreateForm v-if="toShow" @to-close="toClose" @create="create"></CreateForm>
+    <h1>ToDo</h1>
+    <Dialog v-if="toShow" @close="close">
+      <Form 
+      submit-button-text="Добавить"
+      @submit="submit">
+    </Form>
+    </Dialog>
     <CustomButton @click="toShow = true">Создать</CustomButton>
     <CustomButton @click="deleteCompleted" style="width: 170px;">Удалить завершенные</CustomButton>
-    <Filter v-model="filter" :options="options"></Filter>
-    <Sort v-model="sortBy" :options="sortOptions"></Sort>
+    <Select v-model="filter" :options="filterOptions"></Select>
+    <Select v-model="sortBy" :options="sortOptions"></Select>
   </div>
 </template>
 
 <script setup>
 import { ref, watch } from 'vue'
-import CreateForm from './CreateForm.vue';
-import Filter from './UI/Filter.vue';
 import CustomButton from './UI/CustomButton.vue';
-import Sort from './UI/Sort.vue';
+import Select from './UI/Select.vue';
+import Dialog from './UI/Dialog.vue';
+import Form from './UI/Form.vue';
 
-const emit = defineEmits(['create, changeFilter', 'deleteCompleted, sortChanged'])
+const emit = defineEmits(['submit, changeFilter', 'deleteCompleted, sortChanged'])
 
 const toShow = ref(false)
 const sortBy = ref('date-desc')
 const filter = ref('all')
 
-const options = [
+const filterOptions = [
   {value: 'all', name: "все"},
   {value: 'active', name: "активные"},
   {value: 'completed', name: "завершенные"},
@@ -40,11 +46,12 @@ watch(sortBy, (newSort) => {
   emit('sortChanged', newSort)
 })
 
-const toClose = () => {
+const close = () => {
   toShow.value = false
 }
 
-const create = (task) => {
+const submit = (task) => {
+  console.log(task)
    emit('create', task)
    toShow.value = false 
 }
@@ -59,8 +66,21 @@ watch(filter, (newFilter) => {
 </script>
 
 <style scope>
+h1 {
+  color: #f0002c;
+}
 .nav-bar {
+  z-index: 30;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   display: flex;
   gap: 12px;
+  justify-content: start;
+  align-items: center;
+  border-bottom: 2px solid #f0002c;
+  padding: 12px;
+  background-color: rgba(255, 166, 182, 0.4);
 }
 </style>

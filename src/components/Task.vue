@@ -56,12 +56,12 @@ const toggleTaskCompletion = () => {
 
 .completed {
     border: 2px solid #00b41b;
-    background-color: #77c082;
+    background-color: rgba(119, 192, 130, 0.4);
 }
 
 .todo {
     border: 2px solid #f0002c;
-    background-color: #ffa6b6;
+    background-color: rgba(255, 166, 182, 0.4);
 }
 
 .task-block {
@@ -70,6 +70,7 @@ const toggleTaskCompletion = () => {
     height: 400px;
     padding: 20px;
     border-radius: 30px;
+    backdrop-filter: blur(10px);
 }
 .info-actions-task {
     position: absolute;
